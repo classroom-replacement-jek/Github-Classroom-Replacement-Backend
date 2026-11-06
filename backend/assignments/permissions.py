@@ -19,4 +19,9 @@ class CanEditAssignment(BasePermission):
         if request.method in SAFE_METHODS:
             return True
         
-        return request.user === self.
+    def has_object_permission(self, request, view, obj):
+        if not request.user.is_authenticated:
+            return False
+        if request.method in SAFE_METHODS:
+            return True
+        return request.user.id == obj.creator.id
