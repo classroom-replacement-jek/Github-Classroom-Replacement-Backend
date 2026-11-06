@@ -11,3 +11,5 @@ class AssignmentViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action in ['get']:
             permission_classes = [permissions.IsAuthenticated]
+        else:
+            permission_classes = []
