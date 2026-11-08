@@ -13,3 +13,6 @@ class AssignmentsStudentsSerializer(serializers.HyperLinkedModelSerializer):
         read_only=True,
         view_name='assignments-detail'
     )
+    
+    class Meta:
+        fields = ['assignment', 'student']
