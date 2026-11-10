@@ -21,4 +21,13 @@ class CanAccessAssignment(BasePermission):
     def has_object_permission(self, request, view, obj):
         if request.method in SAFE_METHODS:
             return True
-        return request.user.id == obj.creator.id
+        
+        if request.user.id == obj.creator.id:
+            return True
+    
+        if self.class_id != None:
+            class_id = obj.class_id
+            return (request.user.classes_in.filter(id=class_id).exists() 
+                    or self.class_id.teacher.id == request.user.id)
+        
+        return False
