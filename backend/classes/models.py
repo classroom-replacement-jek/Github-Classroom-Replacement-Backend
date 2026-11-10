@@ -1,7 +1,6 @@
 from django.db import models
 
-class ModelClass(models.Model):
+class Class(models.Model):
     name = models.CharField(max_length=20)
     class_code = models.CharField(max_length=8)
-    teacher = models.ManyToOneRel(related_name='classes_owned')
-    assignments = models.ManyToOneRel(related_name='class_assigned')
+    teacher = models.ForeignKey('users.User', on_delete=models.CASCADE, related_name='classes_owned')

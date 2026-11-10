@@ -8,7 +8,7 @@ class ClassViewSet(viewsets.ModelViewSet):
     serializer_class = ClassSerializer
 
     def get_permissions(self):
-        if self.action in []:
+        if self.action in ['create', 'update', 'destroy']:
             permission_classes = []
         else:
             permission_classes = []
