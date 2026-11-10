@@ -1,7 +1,11 @@
-from django.urls import path
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+
 from .views import ClassViewSet
 
+router = DefaultRouter()
+router.register(r'classes', ClassViewSet, basename='class')
+
 urlpatterns = [
-    path('classes/', ClassViewSet.as_view({'get': 'list', 'post': 'create'}), name='class-list'),
-    path('classes/<int:pk>/', ClassViewSet.as_view({'get': 'retrieve', 'put': 'update', 'patch': 'partial_update', 'delete': 'destroy'}), name='class-detail'),
+    path('', include(router.urls))
 ]
