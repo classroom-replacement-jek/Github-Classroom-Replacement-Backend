@@ -12,8 +12,11 @@ class CanAccessAssignmentsStudents(BasePermission):
         return True
     
     def has_object_permission(self, request, view, obj):
-        if request.method in SAFE_METHODS:
+        if request.method in ["GET", "QUERY", "HEAD", "PATCH"]:
             return (request.user.id == obj.student.id) or (request.user.user_type > 0)
-            # for get it should be fine to have students and all teachers access
+            # for get it should be fine if have students and all teachers access
+        elif request.method in ["POST", "DELETE"]:
+            return request.user.user_type > 0
+        
         return request.user.user_type > 1
         # else we should probably make it just admins/superusers
