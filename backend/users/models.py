@@ -12,9 +12,13 @@ class UserManager(UserManager):
         return user
 
 class User(AbstractUser):
+    USER_TYPE_CHOICES = (
+        (0, 'Student'),
+        (1, 'Teacher'),
+        (2, 'Admin'),
+    )
     username = models.CharField(max_length=20)
     email = models.EmailField()
-    user_type = models.SmallIntegerField(choices=[(0,'Student'),(1,'Teacher'),(2,'Admin')],default=0)
     classes_in = models.ManyToManyField('classes.Class', related_name='students', blank=True, null=True)
     grad_year = models.IntegerField()
 
