@@ -9,4 +9,4 @@ class AssignmentSerializer(serializers.HyperlinkedModelSerializer):
     )
     class Meta:
         model = Assignment
-        fields = ['name', 'description', 'student', 'class_id', 'status', 'due_date', 'repository_link']
+        fields = ['name', 'description', 'class_id', 'due_date', 'repository_link']
