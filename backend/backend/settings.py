@@ -53,6 +53,8 @@ INSTALLED_APPS = [
     'assignments',
     'classes',
     'users',
+    'rest_framework',
+    'classes',
 ]
 
 SIMPLE_JWT = {
