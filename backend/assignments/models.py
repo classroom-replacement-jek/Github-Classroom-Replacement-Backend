@@ -4,6 +4,7 @@ from users.models import User
 from classes.models import ModelClass
 
 
+
 # Create your models here.
 class Assignment(models.Model):
     name = models.CharField(max_length=20)

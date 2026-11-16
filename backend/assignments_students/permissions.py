@@ -3,7 +3,7 @@ from rest_framework.permissions import SAFE_METHODS
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
 from django.contrib.auth import authenticate
-# from .models import AssignmentsStudents
+from .models import AssignmentsStudents
 
 class CanAccessAssignmentsStudents(BasePermission):
     def has_permission(self, request, view):
