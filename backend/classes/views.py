@@ -1,10 +1,10 @@
 from rest_framework import viewsets
 from .permissions import TeacherAllowed, AdminAllowed, OwnsClass, InClass
-from .models import Class
+from .models import ModelClass
 from .serializers import ClassSerializer
 
 class ClassViewSet(viewsets.ModelViewSet):
-    queryset = Class.objects.all()
+    queryset = ModelClass.objects.all()
     serializer_class = ClassSerializer
 
     def get_permissions(self):
