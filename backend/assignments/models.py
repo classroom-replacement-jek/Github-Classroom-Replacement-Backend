@@ -1,6 +1,6 @@
 from django.db import models
 from django.utils import timezone
-from users.models import CustomUser
+from users.models import User
 from classes.models import ModelClass
 
 
@@ -8,7 +8,7 @@ from classes.models import ModelClass
 class Assignment(models.Model):
     name = models.CharField(max_length=20)
     description = models.TextField()
-    due_date = models.DateField(default=timezone.now())
+    due_date = models.DateTimeField(auto_now_add=True)
     repository_link = models.URLField(max_length=200)
-    creator = models.ForeignKey(CustomUser, on_delete=models.CASCADE)
+    creator = models.ForeignKey(User, on_delete=models.CASCADE)
     class_id = models.ForeignKey(ModelClass, on_delete=models.CASCADE)

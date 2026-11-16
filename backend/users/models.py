@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser, UserManager
+from classes.models import ModelClass
 
 class UserManager(UserManager):
     def create_user(self,username,email,password,**extra_fields):
@@ -17,9 +18,9 @@ class User(AbstractUser):
         (1, 'Teacher'),
         (2, 'Admin'),
     )
-    username = models.CharField(max_length=20)
+    username = models.CharField(max_length=20, unique=True)
     email = models.EmailField()
-    classes_in = models.ManyToManyField('classes.Class', related_name='students', blank=True, null=True)
+    classes_in = models.ManyToManyField(ModelClass, related_name="students", blank=True)
     grad_year = models.IntegerField()
 
     objects = UserManager()
