@@ -25,9 +25,10 @@ class CanAccessAssignment(BasePermission):
         if request.user.id == obj.creator.id:
             return True
     
-        if self.class_id != None:
-            class_id = obj.class_id
-            return (request.user.classes_in.filter(id=class_id).exists() 
-                    or self.class_id.teacher.id == request.user.id)
+        if self.class_id != None:            
+            isTeacherAllowed = (request.user.user_type == 1 and self.class_id.teacher.id == request.user.id)
+            isAdminAllowed = request.user.user_type > 1
+            
+            return isTeacherAllowed or isAdminAllowed
         
         return False
