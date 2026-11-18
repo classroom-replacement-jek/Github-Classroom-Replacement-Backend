@@ -5,7 +5,7 @@ import string
 def generate_class_code():
     return get_random_string(length=8, allowed_chars=string.ascii_letters)
 
-class Class(models.Model):
+class ModelClass(models.Model):
     name = models.CharField(max_length=20)
     class_code = models.CharField(max_length=8, default=generate_class_code)
     teacher = models.ForeignKey('users.User', on_delete=models.CASCADE, related_name='classes_owned')

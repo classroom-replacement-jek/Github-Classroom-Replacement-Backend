@@ -54,7 +54,6 @@ INSTALLED_APPS = [
     'classes',
     'users',
     'rest_framework',
-    'classes',
 ]
 
 AUTH_USER_MODEL = 'users.User'
@@ -65,6 +64,8 @@ SIMPLE_JWT = {
     'ROTATE_REFRESH_TOKENS': True,
     'BLACKLIST_AFTER_ROTATION': True,
 }
+
+AUTH_USER_MODEL = 'users.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
