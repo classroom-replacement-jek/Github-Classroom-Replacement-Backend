@@ -1,7 +1,7 @@
 from .models import AssignmentsStudents
 from rest_framework import serializers
 
-class AssignmentsStudentsSerializer(serializers.HyperLinkedModelSerializer):
+class AssignmentsStudentsSerializer(serializers.HyperlinkedModelSerializer):
     student = serializers.HyperlinkedRelatedField(
         many=False,
         read_only=True,
