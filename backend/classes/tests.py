@@ -1,5 +1,5 @@
 from django.test import TestCase
-from .models import Class
+from .models import ModelClass
 from django.contrib.auth import get_user_model
 
 User = get_user_model()
@@ -16,7 +16,7 @@ class TestClassModel(TestCase):
         )
 
     def test_class_creation(self):
-        testClass = Class.objects.create(
+        testClass = ModelClass.objects.create(
             name='ACA PD4',
             teacher = self.teacher
         )
@@ -24,3 +24,5 @@ class TestClassModel(TestCase):
         self.assertEqual(testClass.teacher.email, 'teacher@gmail.com')
         self.assertIsNotNone(testClass.class_code)
         self.assertEqual(len(testClass.class_code), 8)
+
+    
