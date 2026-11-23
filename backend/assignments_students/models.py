@@ -1,6 +1,6 @@
 from django.db import models
 from assignments.models import Assignment
-from users.models import CustomUser
+from users.models import User
 
 # Create your models here.
 
@@ -11,6 +11,6 @@ class AssignmentsStudents(models.Model):
         (2, "Submitted")
     ]
     
-    student = models.ForeignKey(CustomUser, on_delete=models.CASCADE)
+    student = models.ForeignKey(User, on_delete=models.CASCADE)
     assignment = models.ForeignKey(Assignment, on_delete=models.CASCADE)
     status = models.SmallIntegerField(choices=STATUS_CHOICES)

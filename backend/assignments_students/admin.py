@@ -1,5 +1,5 @@
 from django.contrib import admin
-
+from .models import AssignmentsStudents
 # Register your models here.
 
-admin.site.register('assignments_students')
+admin.site.register(AssignmentsStudents)
