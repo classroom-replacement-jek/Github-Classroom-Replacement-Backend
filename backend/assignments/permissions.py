@@ -16,17 +16,21 @@ class CanAccessAssignment(BasePermission):
     def has_permission(self, request, view):
         if not request.user.is_authenticated:
             return False
+        
+        if request.method == "POST":
+            return request.user.user_type > 0
+
         return True
         
     def has_object_permission(self, request, view, obj):
-        if request.method in SAFE_METHODS:
+        if request.method in SAFE_METHODS or request.user.id == obj.creator.id:
             return True
         
-        if request.user.id == obj.creator.id:
-            return True
+        if request.user.user_type < 1:
+            return False
     
-        if self.class_id != None:            
-            isTeacherAllowed = (request.user.user_type == 1 and self.class_id.teacher.id == request.user.id)
+        if obj.class_id != None:            
+            isTeacherAllowed = (request.user.user_type == 1 and obj.class_id.teacher.id == request.user.id)
             isAdminAllowed = request.user.user_type > 1
             
             return isTeacherAllowed or isAdminAllowed

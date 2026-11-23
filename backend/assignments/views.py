@@ -8,4 +8,7 @@ from .permissions import CanAccessAssignment
 class AssignmentViewSet(viewsets.ModelViewSet):
     queryset = Assignment.objects.all().order_by('id')
     serializer_class = AssignmentSerializer
-    permission_class = [CanAccessAssignment]
+    permission_classes = [CanAccessAssignment]
+    
+    def perform_create(self, serializer):
+        serializer.save(creator=self.request.user)
