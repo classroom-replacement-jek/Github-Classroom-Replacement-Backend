@@ -9,7 +9,7 @@ from .permissions import CanAccessAssignmentsStudents
 class AssignmentsStudentsView(viewsets.ModelViewSet):
     queryset = AssignmentsStudents.objects.all().order_by('id')
     serializer_class = AssignmentsStudentsSerializer
-    permission_classes = [
-        permissions.IsAuthenticated, 
-        CanAccessAssignmentsStudents
-    ]
+    permission_classes = [CanAccessAssignmentsStudents]
+    
+    def perform_create(self, serializer):
+        serializer.save()
