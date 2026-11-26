@@ -9,7 +9,7 @@ class CanAccessAssignmentsStudents(BasePermission):
     def has_permission(self, request, view):
         if not request.user.is_authenticated:
             return False
-        elif request.method in ["POST"]:
+        elif request.method in ["POST"] or (request.method == "GET" and view.action == 'list'):
             return request.user.user_type > 0
         return True
     
