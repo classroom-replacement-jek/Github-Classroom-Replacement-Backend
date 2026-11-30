@@ -54,7 +54,7 @@ python manage.py runserver
 
 ## Basic Directory Structure
 ```text
-backend
+backend/
 ├── assignments/
     ├── migrations/
     ├── __init__.py
