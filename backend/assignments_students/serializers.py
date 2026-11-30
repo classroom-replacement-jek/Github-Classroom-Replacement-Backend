@@ -1,17 +1,18 @@
 from .models import AssignmentsStudents
 from rest_framework import serializers
-from users.models import User
-from assignments.models import Assignment
 
 class AssignmentsStudentsSerializer(serializers.HyperlinkedModelSerializer):
-    student = serializers.PrimaryKeyRelatedField(
-        queryset=User.objects.all()
+    student = serializers.HyperlinkedRelatedField(
+        many=False,
+        read_only=True,
+        view_name='users-detail'
     )
-
-    assignment = serializers.PrimaryKeyRelatedField(
-        queryset=Assignment.objects.all()
+    
+    assignment = serializers.HyperlinkedRelatedField(
+        many=False,
+        read_only=True,
+        view_name='assignments-detail'
     )
     
     class Meta:
-        model = AssignmentsStudents
-        fields = ['id', 'assignment', 'student', 'status']
+        fields = ['assignment', 'student']
