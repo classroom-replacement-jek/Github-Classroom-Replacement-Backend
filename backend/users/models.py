@@ -19,12 +19,10 @@ class User(AbstractUser):
         (2, 'Admin'),
     )
     username = models.CharField(max_length=20, unique=True)
-    user_type = models.SmallIntegerField(USER_TYPE_CHOICES, default=0)
+    user_type = models.SmallIntegerField(choices=USER_TYPE_CHOICES, default=0)
     email = models.EmailField()
-    classes_in = models.ManyToManyField(ModelClass, related_name="students", blank=True)
-    grad_year = models.IntegerField()
-
-    REQUIRED_FIELDS = ['email', 'user_type']
+    classes_in = models.ManyToManyField(ModelClass, related_name="students", blank=True, null=True)
+    grad_year = models.IntegerField(blank=True, null=True)
 
     objects = UserManager()
 
