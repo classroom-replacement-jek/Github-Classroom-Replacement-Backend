@@ -4,10 +4,14 @@ def user_type(user, type):
     return user.user_type >= type
 
 class TeacherAllowed(BasePermission):
+    def has_permission(self, request, view):
+        return user_type(request.user, 1)
     def has_object_permission(self, request, view, obj):
         return user_type(request.user, 1)
 
 class AdminAllowed(BasePermission):
+    def has_permission(self, request, view):
+        return user_type(request.user, 2)
     def has_object_permission(self, request, view, obj):
         return user_type(request.user, 2)
 

@@ -16,4 +16,5 @@ class ClassViewSet(viewsets.ModelViewSet):
             'partial_update': [OwnsClass | AdminAllowed],
             'destroy': [OwnsClass | AdminAllowed],
         }
-        return permission_bindings[self.action]
+        permissions = permission_bindings.get(self.action, [AdminAllowed])
+        return [permission() for permission in permissions]

@@ -1,11 +1,12 @@
 from rest_framework import serializers
 from .models import User, UserManager
+from classes.models import ModelClass
 
 class UserSerializer(serializers.ModelSerializer):
     classes_in = serializers.HyperlinkedRelatedField(
         many=True,
-        read_only=False,
-        view_name='classes-detail'
+        view_name='classes-detail',
+        queryset=ModelClass.objects.all()
     )
     class Meta:
         model = User

@@ -36,17 +36,12 @@ class TestClassModel(TestCase):
             email='student@gmail.com',
             grad_year=2029,
         )
-        self.sample_class_a = ModelClass.objects.create(
+        self.sample_class = ModelClass.objects.create(
             name='APCSP PD8',
             teacher = self.sample_teacher,
             class_code = 'AAAAEEEE'
         )
-        self.sample_class_b = ModelClass.objects.create(
-            name='ACA PD4',
-            teacher = self.sample_teacher,
-            class_code = 'EEEEAAAA'
-        )
-        self.sample_student.classes_in.set([self.sample_class_a])
+        self.sample_student.classes_in.set([self.sample_class])
 
 
     def test_gets(self):
@@ -63,4 +58,30 @@ class TestClassModel(TestCase):
         self.assertEqual(response_student.status_code, 200)
         self.assertEqual(response_teacher.status_code, 200)
         self.assertEqual(response_admin.status_code, 200)
+
+    def test_posts(self):
+        self.client.force_authenticate(user=self.sample_student)
+        response_student = self.client.post(reverse('classes-list'),{
+            'name': 'ABC PD1',
+            'teacher':self.sample_teacher,
+            'class_code': 'ABCDEFGH'
+        })
+
         
+        self.client.force_authenticate(user=self.sample_teacher)
+        response_teacher = self.client.post(reverse('classes-list'),{
+            'name': 'ABC PD1',
+            'teacher':self.sample_teacher,
+            'class_code': 'ABCDEFGH'
+        })
+
+        self.client.force_authenticate(user=self.sample_admin)
+        response_admin = self.client.post(reverse('classes-list'),{
+            'name': 'ABC PD1',
+            'teacher':self.sample_teacher,
+            'class_code': 'ABCDEFGH'
+        })
+
+        self.assertEqual(response_student.status_code, 403) 
+        self.assertEqual(response_teacher.status_code, 201) 
+        self.assertEqual(response_admin.status_code, 201) 
