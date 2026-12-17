@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     
     'assignments',
+    'assignments_students',
     'classes',
     'users',
     'rest_framework',
