@@ -16,7 +16,7 @@ class UserViewSet(viewsets.ModelViewSet):
             'list': [TeacherAllowed],
             'update': [IsRequestedUser | TeacherAllowed],
             'partial_update': [IsRequestedUser | TeacherAllowed],
-            'destroy': [TeacherAllowed],
+            'destroy': [IsRequestedUser | TeacherAllowed],
         }
         permissions = permission_bindings.get(self.action, [TeacherAllowed])
         return [permission() for permission in permissions]

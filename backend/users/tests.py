@@ -1,9 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
 from rest_framework.test import APIClient
-
-from backend.users.views import UserViewSet
 from .models import User
+from .views import UserViewSet
 
 class TestUserModel(TestCase):
     def setUp(self):
@@ -37,13 +36,13 @@ class TestUserModel(TestCase):
         )
 
     def test_posts(self):
-        response = self.client.post(reverse('user-list'), {
+        response = self.client.post(reverse('users-list'), {
             'username': 'testUser',
             'password': 'testpassword',
             'email': 'testuser@gmail.com'
         })
 
-        duplicate_response = self.client.post(reverse('user-list'),{
+        duplicate_response = self.client.post(reverse('users-list'),{
             'username': 'testUser',
             'password': 'testpassword',
             'email': 'testuser@gmail.com'
@@ -53,19 +52,19 @@ class TestUserModel(TestCase):
 
     def test_gets(self):
         self.client.force_authenticate(user=self.sample_student)
-        student_response_list = self.client.get(reverse('user-list'))
-        student_response_detail_self = self.client.get(reverse('user-detail', args=[self.sample_student.id]))
-        student_response_detail_other = self.client.get(reverse('user-detail', args=[self.sample_teacher.id]))
+        student_response_list = self.client.get(reverse('users-list'))
+        student_response_detail_self = self.client.get(reverse('users-detail', args=[self.sample_student.id]))
+        student_response_detail_other = self.client.get(reverse('users-detail', args=[self.sample_teacher.id]))
 
         self.client.force_authenticate(user=self.sample_teacher)
-        teacher_response_list = self.client.get(reverse('user-list'))
-        teacher_response_detail_self = self.client.get(reverse('user-detail', args=[self.sample_teacher.id]))
-        teacher_response_detail_other = self.client.get(reverse('user-detail', args=[self.sample_student.id]))
+        teacher_response_list = self.client.get(reverse('users-list'))
+        teacher_response_detail_self = self.client.get(reverse('users-detail', args=[self.sample_teacher.id]))
+        teacher_response_detail_other = self.client.get(reverse('users-detail', args=[self.sample_student.id]))
 
         self.client.force_authenticate(user=self.sample_admin)
-        admin_response_list = self.client.get(reverse('user-list'))
-        admin_response_detail_self = self.client.get(reverse('user-detail', args=[self.sample_admin.id]))
-        admin_response_detail_other = self.client.get(reverse('user-detail', args=[self.sample_teacher.id]))
+        admin_response_list = self.client.get(reverse('users-list'))
+        admin_response_detail_self = self.client.get(reverse('users-detail', args=[self.sample_admin.id]))
+        admin_response_detail_other = self.client.get(reverse('users-detail', args=[self.sample_teacher.id]))
 
 
         self.assertEqual(student_response_list.status_code, 403)
@@ -82,12 +81,12 @@ class TestUserModel(TestCase):
 
     def test_puts(self):
         self.client.force_authenticate(user=self.sample_student)
-        student_response_self = self.client.put(reverse('user-detail', args=[self.sample_student.id]), {
+        student_response_self = self.client.put(reverse('users-detail', args=[self.sample_student.id]), {
             'username': 'updatedStudent',
             'password': 'updatedPassword',
             'email': 'student@gmail.com'
         })
-        student_response_other = self.client.put(reverse('user-detail', args=[self.sample_teacher.id]), {
+        student_response_other = self.client.put(reverse('users-detail', args=[self.sample_teacher.id]), {
             'username': 'updatedTeacher',
             'password': 'updatedPassword',
             'email': 'teacher@gmail.com',
@@ -95,13 +94,13 @@ class TestUserModel(TestCase):
         })
 
         self.client.force_authenticate(user=self.sample_teacher)
-        teacher_response_self = self.client.put(reverse('user-detail', args=[self.sample_teacher.id]), {
+        teacher_response_self = self.client.put(reverse('users-detail', args=[self.sample_teacher.id]), {
             'username': 'updatedTeacher2',
             'password': 'updatedPassword',
             'email': 'teacher@gmail.com',
             'user_type': 1
         })
-        teacher_response_other = self.client.put(reverse('user-detail', args=[self.sample_student.id]), {
+        teacher_response_other = self.client.put(reverse('users-detail', args=[self.sample_student.id]), {
             'username': 'updatedStudent2',
             'password': 'updatedPassword',
             'email': 'student@gmail.com'
@@ -109,13 +108,13 @@ class TestUserModel(TestCase):
 
         
         self.client.force_authenticate(user=self.sample_admin)
-        admin_response_self = self.client.put(reverse('user-detail', args=[self.sample_admin.id]), {
+        admin_response_self = self.client.put(reverse('users-detail', args=[self.sample_admin.id]), {
             'username': 'updatedAdmin',
             'password': 'updatedPassword',
             'email': 'testAdmin@gmail.com',
             'user_type': 2
         })
-        admin_response_other = self.client.put(reverse('user-detail', args=[self.sample_student.id]), {
+        admin_response_other = self.client.put(reverse('users-detail', args=[self.sample_student.id]), {
             'username': 'updatedStudent',
             'password': 'updatedPassword',
             'email': 'student@gmail.com'
@@ -130,14 +129,14 @@ class TestUserModel(TestCase):
 
     def test_deletes(self):
         self.client.force_authenticate(user=self.sample_student)
-        student_response_other = self.client.delete(reverse('user-detail', args=[self.sample_teacher.id]))
-        student_response_self = self.client.delete(reverse('user-detail', args=[self.sample_student.id]))
+        student_response_other = self.client.delete(reverse('users-detail', args=[self.sample_teacher.id]))
+        student_response_self = self.client.delete(reverse('users-detail', args=[self.sample_student.id]))
 
 
 
         self.client.force_authenticate(user=self.sample_admin)
-        admin_response_other = self.client.delete(reverse('user-detail', args=[self.sample_teacher.id]))
-        admin_response_self = self.client.delete(reverse('user-detail', args=[self.sample_admin.id]))
+        admin_response_other = self.client.delete(reverse('users-detail', args=[self.sample_teacher.id]))
+        admin_response_self = self.client.delete(reverse('users-detail', args=[self.sample_admin.id]))
         
         self.assertEqual(student_response_other.status_code, 403)
         self.assertEqual(student_response_self.status_code, 204)
