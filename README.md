@@ -119,3 +119,13 @@ I feel most of the files under most apps should be self explanatory, but here ar
     - The safe methods and `PATCH` are accessible by the correct student. The safe methods are so that students can see the status of their own assignment, and `PATCH` is so they can edit the status of their assignment (ex. Not Submitted => In Progress).
     - `DELETE` is accessible to teachers, if they wish to unassign an assignment to a student.
     - I don't see any scenario where you'd need to use `PUT`, so I never allow it. That, plus a final guard clause with returning `False` for the same reason as before.
+
+3) `classes`:
+    - `POST` should only be accessible to teachers.
+    - `GET ALL` is only accesssible to admins. Teachers should only be able to see the classes they own. Students should only see the classes they are in.
+    - `PATCH`, `PUT` and `DELETE` should only be accessible to either teachers that own that specific class.
+
+4) `users`:
+    - New users can be created by any.
+    - `GET ALL` is only accessible to teachers.
+    - `PATCH`, `PUT` and `DELETE` should only be accessible to the user editing their own information or a teacher.
