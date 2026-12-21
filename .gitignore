@@ -1,5 +1,6 @@
 **/db.sqlite3
 **/__pycache__/
+*.pyc
 backend/.env
 backend/.env.*
 !backend/.env.example
