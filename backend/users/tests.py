@@ -1,6 +1,9 @@
+from unittest.mock import patch
+
 from django.test import TestCase
 from django.urls import reverse
 from rest_framework.test import APIClient
+
 from .models import User
 from .views import UserViewSet
 
@@ -142,3 +145,74 @@ class TestUserModel(TestCase):
         self.assertEqual(student_response_self.status_code, 204)
         self.assertEqual(admin_response_other.status_code, 204)
         self.assertEqual(admin_response_self.status_code, 204)
+
+
+class TestGitHubCallback(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.callback_url = reverse('users-github-callback')
+
+    def test_callback_creates_and_reuses_github_user(self):
+        with (
+            patch.dict('os.environ', {
+                'GITHUB_CLIENT_ID': 'test-client-id',
+                'GITHUB_CLIENT_SECRET': 'test-client-secret',
+            }),
+            patch('users.views._github_request') as github_request,
+        ):
+            github_request.side_effect = [
+                {'access_token': 'test-access-token'},
+                {
+                    'id': 12345,
+                    'login': 'octocat',
+                    'email': 'octocat@example.com',
+                },
+            ] * 2
+
+            first_response = self.client.get(
+                self.callback_url,
+                {'code': 'first-code'},
+            )
+            second_response = self.client.get(
+                self.callback_url,
+                {'code': 'second-code'},
+            )
+
+        self.assertEqual(first_response.status_code, 200)
+        self.assertEqual(second_response.status_code, 200)
+        self.assertEqual(set(first_response.data), {'access', 'refresh'})
+        self.assertEqual(User.objects.filter(github_id='12345').count(), 1)
+        self.assertEqual(github_request.call_count, 4)
+
+    def test_private_profile_requires_verified_email(self):
+        with (
+            patch.dict('os.environ', {
+                'GITHUB_CLIENT_ID': 'test-client-id',
+                'GITHUB_CLIENT_SECRET': 'test-client-secret',
+            }),
+            patch('users.views._github_request') as github_request,
+        ):
+            github_request.side_effect = [
+                {'access_token': 'test-access-token'},
+                {'id': 12345, 'login': 'octocat', 'email': None},
+                [{
+                    'email': 'octocat@example.com',
+                    'primary': True,
+                    'verified': False,
+                }],
+            ]
+
+            response = self.client.get(
+                self.callback_url,
+                {'code': 'authorization-code'},
+            )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(User.objects.count(), 0)
+
+    def test_callback_requires_authorization_code(self):
+        with patch('users.views._github_request') as github_request:
+            response = self.client.get(self.callback_url)
+
+        self.assertEqual(response.status_code, 400)
+        github_request.assert_not_called()

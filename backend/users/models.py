@@ -24,6 +24,13 @@ class User(AbstractUser):
     user_type = models.SmallIntegerField(choices=USER_TYPE_CHOICES, default=0)
     classes_in = models.ManyToManyField(ModelClass, related_name="students", blank=True)
     grad_year = models.IntegerField(blank=True, null=True)
+    
+    github_id = models.CharField(
+        max_length=255,
+        unique=True,
+        null=True,
+        blank=True
+    )
 
     objects = UserManager()
 
