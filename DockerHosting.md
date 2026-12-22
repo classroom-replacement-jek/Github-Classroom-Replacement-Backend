@@ -64,3 +64,4 @@ _Test/access the application_
 ```	
 docker compose run django-web python manage.py migrate
 ```
+* optional flag of "--remove-orphans" if you get that warn

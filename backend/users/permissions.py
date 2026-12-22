@@ -1,7 +1,10 @@
 from rest_framework.permissions import BasePermission
 
-def user_type(user, type):
-    return user.user_type >= type
+def user_type(user, minimum_type):
+    return (
+        user.is_authenticated
+        and user.user_type >= minimum_type
+    )
 
 class TeacherAllowed(BasePermission):
     def has_permission(self, request, view):
@@ -13,6 +16,6 @@ class AdminAllowed(BasePermission):
 
 class IsRequestedUser(BasePermission):
     def has_permission(self, request, view):
-        return bool(request.user)
+        return request.user.is_authenticated
     def has_object_permission(self, request, view, obj):
         return obj == request.user

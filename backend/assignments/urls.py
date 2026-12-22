@@ -4,7 +4,7 @@ from rest_framework import routers
 from . import views
 
 router = routers.DefaultRouter()
-router.register(r"assignments", views.AssignmentViewSet, basename='assignments')
+router.register(r"", views.AssignmentViewSet, basename='assignments')
 
 urlpatterns = [
     path("", include(router.urls)),
