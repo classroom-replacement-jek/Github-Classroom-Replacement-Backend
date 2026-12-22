@@ -63,19 +63,19 @@ class UserViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        client_id = config('GITHUB_CLIENT_ID', default='')
-        client_secret = config('GITHUB_CLIENT_SECRET', default='')
+        client_id = config('GITHUB_CLIENT_ID', default='') # identifies github oauth app 
+        client_secret = config('GITHUB_CLIENT_SECRET', default='') # proves you are authorized to exchange codes
         if not client_id or not client_secret:
             return Response(
                 {'detail': 'GitHub OAuth is not configured.'},
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
 
-        try:
-            token_response = _github_request(
+        try: 
+            token_response = _github_request( 
                 'https://github.com/login/oauth/access_token',
                 method='POST',
-                data={
+                data={ # sends github this data so that we can begin auth
                     'client_id': client_id,
                     'client_secret': client_secret,
                     'code': code,
@@ -104,14 +104,14 @@ class UserViewSet(viewsets.ModelViewSet):
             )
 
         try:
-            github_user = _github_request(
+            github_user = _github_request( # retrieve github user info
                 'https://api.github.com/user',
                 access_token=access_token,
             )
             if not isinstance(github_user, dict):
                 raise ValueError('Invalid GitHub user response')
 
-            github_id = github_user.get('id')
+            github_id = github_user.get('id') # gets github data through the token exchange
             github_login = github_user.get('login')
             email = github_user.get('email')
             if (
@@ -125,11 +125,11 @@ class UserViewSet(viewsets.ModelViewSet):
                 )
 
             if not isinstance(email, str) or not email:
-                github_emails = _github_request(
+                github_emails = _github_request( # get email
                     'https://api.github.com/user/emails',
                     access_token=access_token,
                 )
-                if isinstance(github_emails, list):
+                if isinstance(github_emails, list): # if the user has multiple github emails
                     email = next(
                         (
                             item.get('email')
@@ -138,7 +138,7 @@ class UserViewSet(viewsets.ModelViewSet):
                             and item.get('primary')
                             and item.get('verified')
                             and isinstance(item.get('email'), str)
-                            and item.get('email')
+                            and item.get('email') # get primary, verified email
                         ),
                         None,
                     )
@@ -160,10 +160,10 @@ class UserViewSet(viewsets.ModelViewSet):
             )
 
         try:
-            user = User.objects.get(github_id=str(github_id))
+            user = User.objects.get(github_id=str(github_id)) # creates a github user
         except User.DoesNotExist:
             github_id_text = str(github_id)
-            username = github_login[:20]
+            username = github_login[:20] # limit user id to 20 chars
             if User.objects.filter(username=username).exists():
                 username = (
                     f'{github_login[:max(0, 19 - len(github_id_text))]}'
@@ -177,7 +177,7 @@ class UserViewSet(viewsets.ModelViewSet):
                     password=None,
                     github_id=github_id_text,
                 )
-            except IntegrityError:
+            except IntegrityError: # db conflicts (login requests for the same github account)
                 try:
                     user = User.objects.get(github_id=github_id_text)
                 except User.DoesNotExist:
@@ -190,7 +190,7 @@ class UserViewSet(viewsets.ModelViewSet):
                         status=status.HTTP_409_CONFLICT,
                     )
 
-        refresh = RefreshToken.for_user(user)
+        refresh = RefreshToken.for_user(user) # get tokens
 
         return Response({
             'access': str(refresh.access_token),
